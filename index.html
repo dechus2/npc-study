@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ذاكر ولا تصير NPC</title>
+<meta name="claude:search" content="موقع مذاكرة رياضيات تفاعلي بأسلوب ترندات تيك توك وجيل زد، يغطي التوازي والميل والمثلثات وتطابقها. يحل الطالب أسئلة الاختيار والصح والخطأ ويجمع نقاط aura، ويقلب بطاقات الحفظ ويكشف خطوات البراهين. تصميم أسود بألوان تيك توك السماوي والوردي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0f;--card:#17171f;--ink:#f4f4f6;--mut:#a3a3b2;--cy:#25f4ee;--pk:#fe2c55;--yl:#ffe14d;--ln:#2a2a36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
+button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 10px;background:radial-gradient(circle at 85% 0,#fe2c5533,transparent 45%),radial-gradient(circle at 10% 20%,#25f4ee2b,transparent 40%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(34px,7vw,52px);text-shadow:3px 3px 0 var(--pk),-3px -2px 0 var(--cy)}
+.sub{color:var(--mut);margin:6px 0 0}
+.aura{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:8px 14px;text-align:center}
+.aura b{display:block;font-family:Lalezar;font-size:30px;color:var(--yl);line-height:1}
+.aura small{color:var(--mut);font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:none;background:var(--card);border:1px solid var(--ln);padding:0 16px;font-weight:700}
+nav button[aria-pressed=true]{background:var(--ink);color:#000}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>ذاكر ولا تصير NPC 💀</h1><p class="sub">صفحات ٢٤–٢٧ و٣٢–٤٠ · التوازي، الميل، المثلثات والتطابق</p></div>
+   <div style="display:flex;gap:8px;align-items:stretch"><button id="snd" class="aura" style="font-size:26px;min-width:64px" aria-label="الصوت">🔊</button><div class="aura"><b id="aura">0</b><small>aura ✨</small></div></div>
+  </div>
+  <nav>
+   <button data-v="quiz" aria-pressed="true">🎯 الكويز (FYP)</button>
+   <button data-v="cards">🃏 بطاقات الحفظ</button>
+   <button data-v="proofs">🧩 البراهين</button>
+   <button data-v="hacks">🧠 حيل الحفظ</button>
+  </nav>
+ </div>
+</header>
+
+<style>
+section{padding:14px 0 40px}
+[hidden]{display:none!important}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{background:transparent;border:1px solid var(--ln);padding:0 14px;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--cy);color:var(--cy)}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:8px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:14px;position:relative;overflow:hidden}
+.zm{overflow-x:auto;border-radius:12px;background:#fff}.q img{width:100%;display:block;cursor:zoom-in}.zm.big img{width:190%;max-width:none;cursor:zoom-out}.zh{color:var(--mut);font-size:13px;margin-top:4px}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+.q .txt{font-size:19px;font-weight:700;margin:4px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:12px}
+.opts button{background:#22222c;border:2px solid var(--ln);font-weight:800;font-size:18px;padding:6px 10px}
+.opts button.ok{border-color:#2ee59d;background:#0f3b2b}
+.opts button.no{border-color:var(--pk);background:#3d1220}
+.react{margin-top:12px;border-radius:16px;padding:12px 14px;animation:pop .35s}
+.react.ok{background:#0f3b2b}.react.no{background:#3d1220}
+.react .big{font-size:26px}
+.react p{margin:8px 0 0;color:#f0f0f4;font-size:18px;line-height:1.7}.react p b{color:var(--yl)}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.nav2{display:flex;gap:8px;margin-top:12px}
+.nav2 button{flex:1;font-weight:800}
+.go{background:var(--pk);color:#fff}.alt{background:#22222c;border:1px solid var(--ln)}
+.pts{display:block;margin-top:4px;color:var(--yl);font-weight:800}
+.meme{position:absolute;inset:0;display:grid;place-items:center;font-size:130px;pointer-events:none;animation:mm 1.2s forwards}
+@keyframes mm{0%{transform:scale(.3) rotate(-20deg);opacity:0}25%{transform:scale(1.15) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.combo{position:absolute;top:10px;left:12px;font-family:Lalezar;font-size:22px;color:var(--yl)}
+.done{text-align:center;padding:30px 10px}
+.done .big{font-size:44px}
+</style>
+<section id="quiz" class="wrap">
+ <div class="chips" id="sets"></div>
+ <div class="bar"><i id="prog"></i></div>
+ <div class="meta"><span id="cnt"></span><span id="score"></span></div>
+ <div id="stage"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.fc{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;text-align:start;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.fc .k{font-weight:800;font-size:18px}
+.fc .v{color:var(--cy);font-weight:800;font-size:19px}
+.fc .hint{color:var(--mut);font-size:13px;margin-top:auto}
+.fc.open{border-color:var(--cy)}
+</style>
+<section id="cards" class="wrap" hidden>
+ <h2 style="font-size:30px">اضغط البطاقة عشان تشوف الجواب 👀</h2>
+ <p class="sub">فراغات صفحة ٣٣ + القوانين اللي لازم تكون محفوظة no cap</p>
+ <div class="grid" id="fcg"></div>
+</section>
+
+<style>
+.pf{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:16px;margin-bottom:16px}
+.pf h3{margin:0 0 4px;font-size:19px}
+.pf .giv{color:var(--mut);font-size:15px;margin-bottom:10px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--ln);padding:8px 0}
+.st span:last-child{color:var(--cy)}
+.st.hide{filter:blur(7px);user-select:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+<section id="proofs" class="wrap" hidden>
+ <h2 style="font-size:30px">البراهين خطوة خطوة 🧩</h2>
+ <p class="sub">حاول تتوقع الخطوة الجاية قبل ما تكشفها. هذا هو الـ lock in الحقيقي 🔒</p>
+ <div id="pfs"></div>
+</section>
+
+<style>
+.hk{background:var(--card);border-radius:20px;padding:16px;border-inline-start:6px solid var(--cy)}
+.hk:nth-child(3n+2){border-color:var(--pk)}.hk:nth-child(3n){border-color:var(--yl)}
+.hk b{display:block;font-size:19px;margin-bottom:4px}
+.hk p{margin:0;color:#d8d8e0}
+</style>
+<section id="hacks" class="wrap" hidden>
+ <h2 style="font-size:30px">حيل الحفظ — brainrot edition 🧠🫠</h2>
+ <p class="sub">كلام عبيط بس يعلق بالمخ، وهذا المطلوب</p>
+ <div class="grid" id="hkg"></div>
+</section>
+
+<script>
+{
+const A='أبجد';
+const Q=[
+{s:'par',i:'24m1',a:3,e:`تخيل AB وصحابه DC وFG وEH ماشين بنفس الاتجاه كأنهم في طابور مدرسة 🚶🚶🚶. أما EC؟ قاطع الطابور بالعرض وماشي قطري، Bro وش جابك هنا؟ 💀`},
+{s:'par',i:'24m2',a:1,e:`ارسم حرف Z على ∠6 و∠3 ⚡ وحدة تحت الخط ووحدة فوقه، كل وحدة في جهة كأنهم متزاعلين، بس الاثنتين داخل الخطين. Z = متبادلتان داخلياً.`},
+{s:'par',i:'24m3',a:0,e:`∠2 و∠3 جيران في نفس العمارة (بين الخطين) ونفس الدور (فوق القاطع) 🏢. ارسم حرف C يجمعهم ← متحالفتان، حلفاء يعني.`},
+{s:'par',i:'24m4',a:3,e:`∠1 و∠3 كل وحدة في الزاوية العليا اليسرى عند تقاطعها، نفس المكان بالضبط كأنهم توأم لابسين نفس اللبس 👯. ارسم حرف F ← متناظرتان.`},
+{s:'par',i:'24m5',a:2,e:`اعتبر الخط اللي فيه 1 و9 هو القاطع 🔪. ∠1 و∠9 الاثنتين داخل المثلث وعلى نفس الجهة من القاطع، فهم حلفاء متحالفتان ✅`},
+{s:'par',i:'24m6',a:0,e:`الحلفاء 🤝 مو توأم! مجموعهم 180 بس قياساتهم مختلفة. الباقي كلهم «متطابقين» نسخة طبق الأصل، إلا المتحالفتين هم الـ odd one out.`},
+{s:'par',i:'25m1',a:3,e:`∠3 و∠7 كأنهم نفس الشخص بس واحد في الدور الأول وواحد في الثاني 🪞، نفس المكان يعني متناظرتان ← 130 copy paste.`},
+{s:'par',i:'25m2',a:1,e:`∠4 و∠7 يشكلون حرف Z ⚡ ← متبادلتان داخلياً ← متطابقتين ← 70، ولا تفكر كثير.`},
+{s:'par',i:'25m3',a:0,e:`∠3 و∠8 نفس الجهة وبين الخطين ← حلفاء 🤝 مجموعهم 180. يعني 180 − 130 = 50. الحلفاء يكملون بعض زي الشاي والكعك ☕`},
+{s:'par',i:'25m4',a:2,e:`∠3 و∠5 شكل Z ⚡ يعني متساويتين. x + 50 = 120 ← x = 70 (انقل الـ 50 للجهة الثانية وخلاص).`},
+{s:'par',i:'25m5',a:2,e:`الزاويتين برا الخطين، كل وحدة في جهة ← متبادلتان خارجياً = نفس القياس. x − 10 = 104 ← تضيف 10 ← 114 🏆`},
+{s:'par',i:'25t1',tf:0,e:`خطين في مستويين متوازيين ما يتقابلون أبداً، بس ممكن واحد رايح شمال والثاني رايح شرق 🧭، ما يتقاطعون وما هم متوازيين. اسمهم متخالفين، زي اثنين في نفس المدرسة وكل واحد في عالم 🫠`},
+{s:'par',i:'25t2',tf:1,e:`∠1 فوق برا من اليسار و∠8 تحت برا من اليمين ← برا الخطين وفي جهتين ← متبادلتان خارجياً ✅`},
+{s:'par',i:'25t3',tf:1,e:`اللي عمودي على واحد من التوأمين المتوازيين عمودي على الثاني بعد، لأن التوأم ما يتفارقون 👯`},
+{s:'par',i:'25t4',tf:0,e:`الحلفاء مجموعهم 180 مو متساويين! اللي يقول متطابقتين هذا NPC 🤖`},
+{s:'par',i:'26m1',a:0,e:`الميل = الطلعة ÷ المشية 🚶‍♂️. طلعنا من −2 إلى 2 يعني 4، ومشينا من −3 إلى −1 يعني 2، والميل 4 ÷ 2 = 2.`},
+{s:'par',i:'26m2',a:3,e:`المستقيم الرأسي مشيته صفر 🧍 والقسمة على صفر = error 404 ← غير معرّف.`},
+{s:'par',i:'26m3',a:2,e:`الأفقي ما يطلع ولا ينزل، flat era 😴 zero energy ← الميل 0.`},
+{s:'par',i:'26m4',a:3,e:`خط واقف زي عمود الإنارة 🧍‍♂️، ما يمشي أبداً، يعني قسمة على صفر ← غير معرّف.`},
+{s:'par',i:'26m5',a:1,e:`تخيل نفسك تمشي عليه من اليسار لليمين 🛝 تنزل كأنها زحليقة ← سالب. (لو كنت تطلع بيكون موجب، كأنك تطلع درج 🧗)`},
+{s:'par',i:'26m6',a:2,e:`المتعامدان flip & flop 🔄: اقلب الكسر 2/3 ← 3/2 واعكس الإشارة ← −3/2.`},
+{s:'par',i:'26m7',a:0,e:`المتوازيان twinning 👯‍♀️ نفس الميل بالضبط ← 3/5.`},
+{s:'par',i:'27m1',a:2,e:`y = mx + b ← الرقم اللي ملزّق في x هو الميل (الـ mood) = 3. والـ 5 مجرد البداية 💅`},
+{s:'par',i:'27m2',a:3,e:`m = 4 والـ b = −1، ركّبهم: y = 4x − 1. زي تجميع ليغو 🧱`},
+{s:'par',i:'27m3',a:2,e:`صيغة النقطة والميل: y − 3 = 2(x − 1)، فك القوس واجمع 3 ← y = 2x + 1 ✨`},
+{s:'par',i:'27m4',a:3,e:`الميل (5 − 3) ÷ (2 − 0) = 1. والنقطة (0, 3) تقطع y عند 3 ← y = x + 3 🎯`},
+{s:'par',i:'27m5',a:0,e:`المتوازي twinning 👯 نفس الميل −2. الخيار الوحيد اللي فيه −2x هو y = −2x + 8.`},
+{s:'par',i:'27m6',a:1,e:`عمودي على −2 يعني flip & flop: −2 ← −½ ← نعكس الإشارة ← ½. والتشيك: −2 × ½ = −1 ✅`},
+{s:'par',i:'27m7',a:3,e:`∠3 و∠C يشكلون Z ⚡ مع القاطع BC. لو تساووا معناته الخطين متوازيين، والإثبات خلص 🔒`},
+{s:'par',i:'27m8',a:2,e:`الزاويتين برا وفي جهتين، متبادلتان خارجياً ⚡ ← متساويتين: 9x − 4 = 140 ← 9x = 144 ← x = 16.`},
+{s:'par',i:'27t1',tf:0,e:`احسبها: (5 − 7) ÷ (2 − 3) = −2 ÷ −1 = 2 مو ½. سالب على سالب يطلع موجب 🙃`},
+{s:'par',i:'27t2',tf:1,e:`الأفقي flat era دايماً، الميل 0 😴`},
+{s:'par',i:'27t3',tf:0,e:`المتعامدين حاصل ضربهم −1 مو صفر! الصفر هذا للأفقي 😤`},
+{s:'par',i:'27t4',tf:0,e:`الخط الأفقي يعني y ثابتة ← y = 6. أما x = 3 فهو خط واقف 🧍. لا تلخبط بينهم.`},
+{s:'par',i:'27t5',tf:1,e:`flip & flop: 2/7 ← 7/2 ← −7/2 ✅ سهلة`},
+{s:'par',i:'27t6',tf:1,e:`خطين كل واحد يبعد نفس المسافة عن خط ثالث، زي سكة القطار 🚆 ما يتقابلون أبداً ← متوازيين.`},
+{s:'tri',q:'مجموع قياسات زوايا المثلث يساوي',c:['90°','115°','180°','360°'],a:2,e:`مجموع زوايا المثلث دايماً 180 🔺 زي عدد الساعات اللي بتذاكرها قبل الاختبار 😭`},
+{s:'tri',q:'قياس الزاوية الخارجية في المثلث ...... مجموع قياسي الداخليتين البعيدتين',c:['يساوي','أصغر من','أكبر من','تطابق'],a:0,e:`الزاوية الخارجية = مجموع البعيدتين بالضبط، لا أكثر ولا أقل ⚖️`},
+{s:'tri',q:'الزاويتان الحادتان في أي مثلث قائم',c:['متكاملتان','متطابقتان','متساويتان','متتامتان'],a:3,e:`90 أخذت نصيبها من الـ 180، فالباقي للحادتين 90 ← متتامتين. تكملان بعض لين 90 🫶`},
+{s:'tri',q:'يتطابق مضلعان إذا وفقط إذا كانت عناصرهما المتناظرة',c:['متتامة','متطابقة','متكاملة','متناظرة'],a:1,e:`تطابق المضلعات = كل شي فيهم نسخة طبق الأصل، كأنك سويت copy paste 📋`},
+{s:'tri',q:'يكون المثلث متطابق الأضلاع إذا وفقط إذا كان متطابق',c:['الزوايا','الأوتار','الأقطار','النقاط'],a:0,e:`متطابق الأضلاع ⇔ متطابق الزوايا، package deal 📦 تجي هذي تجي معها الثانية.`},
+{s:'tri',q:'إذا تطابقت زاويتان مع زاويتين في مثلث آخر فإن الثالثة تطابق الثالثة في المثلث',c:['الأول','الثاني','الثالث','الرابع'],a:1,e:`زاويتين متساويتين والمجموع 180، فالثالثة مجبورة تكون متساويه بعد 😏 نظرية الزاوية الثالثة. والمثلث الثاني هو اللي نقارن فيه.`},
+{s:'tri',q:'تطابق الأضلاع الثلاثة مع نظائرها يسمى حالة',c:['SAS','SSS','ASA','AAS'],a:1,e:`S = Side يعني ضلع ✋ ثلاث أضلاع = SSS.`},
+{s:'tri',q:'زاوية خارجية 120° وإحدى الداخليتين البعيدتين 50°، فالأخرى',c:['60°','80°','40°','70°'],a:3,e:`اللي برا = مجموع البعيدين ← 120 = 50 + ؟ ← ؟ = 70.`},
+{s:'tri',q:'ضلعان والزاوية المحصورة بينهما تسمى حالة',c:['SAS','SSS','ASA','AAS'],a:0,e:`SAS: الـ A في النص، كأنها ساندويتش 🥪 الزاوية محشية بين الضلعين.`},
+{s:'tri',q:'زاويتان والضلع المحصور بينهما تسمى حالة',c:['SAS','SSS','ASA','AAS'],a:2,e:`ASA: الـ S في النص 🥪 الضلع محشي بين الزاويتين.`},
+{s:'tri',q:'زاويتان وضلع غير محصور بينهما تسمى حالة',c:['SAS','SSS','ASA','AAS'],a:3,e:`AAS: الضلع في الطرف، طالع برا الساندويتش 🍞، بس لا تزال شغّالة ✅`},
+{s:'tri',q:'إذا كان △PQS ≅ △RQS فإن',c:['∠PQS ≅ ∠RQS','PS ≅ RS','PQ ≅ RQ','جميع ما سبق'],a:3,e:`المثلثين المتطابقين توأم 👯 كل شي فيهم متطابق، فالجواب جميع ما سبق.`},
+{s:'tri',q:'في المثلث الحاد الزوايا تكون جميع الزوايا قائمة',tf:0,e:`حاد الزوايا = كل زواياه حادة 🔪 مو قائمة! الاسم يقول لك الجواب يا بطل.`},
+{s:'tri',q:'في المثلث المنفرج الزاوية تكون زاوية واحدة حادة',tf:0,e:`المنفرج فيه زاوية منفرجة وحدة بس 🦵 فاتحة رجولها، والباقي حادات.`},
+{s:'tri',q:'إذا تطابق ضلعان في مثلث فإن الزاويتين المقابلتين لهما متطابقتان',tf:1,e:`الضلعين المتطابقين يشوفون الزاويتين اللي قدامهم متطابقتين 👀 مرآة.`},
+{s:'tri',q:'قياس الزاوية الخارجية يساوي مجموع قياسي الداخليتين البعيدتين',tf:1,e:`الخارجية = مجموع البعيدتين، قاعدة ما تتغير 📜`},
+{s:'tri',q:'مجموع قياسات زوايا المثلث = 180°',tf:1,e:`180 forever 🔺 ما في مثلث يكسر القاعدة.`},
+{s:'tri',q:'الزاويتان الحادتان في المثلث القائم متتامتان',tf:1,e:`القائمة أخذت 90 والباقي للحادتين مع بعض 90 ← متتامتين.`},
+{s:'tri',q:'يوجد على الأكثر زاوية قائمة واحدة أو منفرجة واحدة في أي مثلث',tf:1,e:`لو فيه زاويتين قائمتين يصير المجموع 180 بدون الثالثة 💀 ما يصير. فالقاعدة: وحدة كبيرة بس.`},
+{s:'tri',i:'37m1',a:2,e:`142° فاتحة رجولها على الآخر 🦵 ← منفرج.`},
+{s:'tri',i:'37m2',a:0,e:`45 + 56 = 101، والباقي 79. كلهم أقل من 90 ← حاد الزوايا 🔪`},
+{s:'tri',i:'37m3',a:0,e:`العلامات تقول الضلعين متساويين: 4x = 2x + 6 ← 2x = 6 ← x = 3.`},
+{s:'tri',i:'37m4',a:1,e:`AB وAD عليهم نفس العلامة (شرطة وحدة) ← متطابقين ← متطابق الضلعين 👯`},
+{s:'tri',i:'37m5',a:2,e:`180 − 28 − 82 = 70. الـ 180 forever ما تخذلك 🔺`},
+{s:'tri',i:'37m6',a:3,e:`180 − 100 − 30 = 50. قسّم الكعكة 🎂 والباقي هو الجواب.`},
+{s:'tri',i:'37m7',c:['25°','52°','79°','101°'],a:2,e:`∠1 برا المثلث ← خارجية = مجموع البعيدتين 27 + 52 = 79 🏃`},
+{s:'tri',i:'38m1',a:1,e:`∠B تساوي ∠H (نفس القوس) والقائمتين متساويتين، فالباقيات بعد متساويات: ∠G = ∠C = 80 ← 2x = 80 ← x = 40.`},
+{s:'tri',i:'38m2',a:2,e:`طابق الزوايا مثل الـ matching game 🃏: الـ 52 مع الـ 52 (J وP)، والـ 50 مع الـ 50 (L وQ)، والـ 78 مع الـ 78 (K وM) ← △JLK ≅ △PQM.`},
+{s:'tri',i:'38t1',tf:1,e:`فيه 90 ← قائم. ما يحتاج تفكير 😎`},
+{s:'tri',i:'38t2',tf:1,e:`12 و5 و13 كلهم مختلفين، ما في توأم ← مختلف الأضلاع.`},
+{s:'tri',i:'38t3',tf:0,e:`متطابق الأضلاع زواياه 60 مو 50، لأن 180 ÷ 3 = 60 🍕 ثلاث قطع بيتزا متساوية.`},
+{s:'tri',i:'38t4',tf:0,e:`الخارجية 123 = 90 + ∠4 ← ∠4 = 33 مو 23. الفخ في رقم واحد 😈`},
+{s:'tri',i:'38t5',tf:0,e:`الحادتين في القائم متتامتين (90)، مو متكاملتين (180). لا تتلخبط بين التتمة والتكملة 😤`},
+{s:'tri',i:'38t6',tf:1,e:`القوس الواحد مع القوس الواحد والعلامات مع العلامات ← A مع D وC مع B ← الترتيب صح ✅`},
+{s:'tri',i:'38t7',tf:1,e:`زاويتين متطابقتين ← الثالثة غصب عنها تتطابق 😏 ← ∠A ≅ ∠L.`},
+{s:'tri',i:'39m1',a:0,e:`SAS والتناظر J↔P وK↔M وL↔L. يعني KL يقابل ML ✅ والبقية خيارات ملخبطة.`},
+{s:'tri',i:'39m2',a:1,e:`ثلاث أضلاع ✋✋✋ = SSS.`},
+{s:'tri',i:'39m3',a:0,e:`ضلعين والزاوية B محشية بينهم 🥪 ← SAS.`},
+{s:'tri',i:'39m4',a:1,e:`علامتين على ضلعين، والضلع الثالث مشترك بينهم (نفس الضلع) ← SSS.`},
+{s:'tri',i:'39m5',a:2,e:`BD عمودي وAD = DC وBD مشترك ← SAS، والنتيجة AB = BC. المثلث الكبير صار متطابق الضلعين 👯`},
+{s:'tri',i:'39m6',a:3,e:`المثلثين متطابقين يعني XZ = XY: 3y + 7 = 19 ← 3y = 12 ← y = 4.`},
+{s:'tri',i:'39t1',tf:0,e:`ضلعين وزاوية محصورة = SAS مو ASA. الحرف اللي في النص هو المحشي 🥪`},
+{s:'tri',i:'39t2',tf:1,e:`الضلع AB محشي بين قوسين الزاويتين 🥪 ← ASA ✅`},
+{s:'tri',i:'39t3',tf:0,e:`SSA = red flag 🚩 ولا تكتبها ولا بالعكس 😳 ما تثبت شي.`},
+{s:'tri',i:'40m1',a:3,e:`∠1 = ∠2، وBC مشترك، والقائمتين ← الضلع محشي بين زاويتين ← ASA 🥪`},
+{s:'tri',i:'40m2',a:2,e:`X = 60 والضلعين متساويين، فالقاعدة (180 − 60) ÷ 2 = 60 ← كله 60 ← ∠Y = 60 🍕`},
+{s:'tri',i:'40m3',a:0,e:`الزاويتين P وM متطابقتين ← الضلعين اللي قدامهم متطابقين ← PN = MN = 11 👀 مرآة.`},
+{s:'tri',i:'40m4',a:3,e:`AB = BC ← ∠A = ∠C = 44 ← ∠B = 180 − 88 = 92.`},
+{s:'tri',i:'40m5',a:2,e:`B عند الأصل وC بعيدة عنها a على محور x، والمثلث متطابق الضلعين ← A بعيدة a على محور y ← (0, a) 📍`},
+{s:'tri',i:'40t1',tf:1,e:`المقصود AAA (مكتوبة بالغلط SSS). AAA ما تكفي لأن نفس الشكل ممكن يكون بحجم مختلف 🔍 zoom in / zoom out.`},
+{s:'tri',i:'40t2',tf:1,e:`180 ÷ 3 = 60 🍕 بيتزا متساوية.`},
+{s:'tri',i:'40t3',tf:1,e:`لو الرأس 60 فالقاعدتين (180 − 60) ÷ 2 = 60 ← كله 60 ← متطابق الأضلاع 🍕`}
+];
+Q.forEach((q,k)=>q.id=q.i||'x'+k);
+const YES=['ايقو 🔥','سيقما 🗿 ما عنده مشاعر بس عنده إجابات','W جواب 🏆','Sheesh 🥶 بارد مثل الثلج','He\'s him 💯','Mog كل اللي في الفصل 😤','اينشتاين يغار منك الحين 🧠','Rizz رياضي 😮‍💨','Main character ✨ والباقي NPCs','Aura farming شغّال 🌾✨','6️⃣7️⃣ … أقصد صح 😭','Locked in 🔒 لا أحد يكلمه'];
+const NO=['Bro thought 💀 وما فكر','الزاوية نفسها انصدمت منك 😭','هذا الجواب يحتاج مترجم 🤡','حتى الآلة الحاسبة استقالت 🧮💀','خليك على ببجي أحسن 🎮','معلم الرياضيات حس برجفة الحين 😨','Skill issue 📉','Who let bro cook? 🧑‍🍳 احترق الأكل 🔥','مستواك نزل أسرع من ميل سالب 🛝📉','Emotional damage 💥','Caught in 4K 📸 وانت تغلط','إذا بتخمن على الأقل خمن صح 🎯','Ratio + غلط + روح ذاكر 😭','NPC behavior 🤖 تحتاج آبديت','إجابتك دخلت الـ Hall of Shame 🏛️','حتى الـ AI ما يقدر يدافع عنك 🤖💀','Not the brainrot taking over 🧠🫠','قلت لك لا تذاكر وانت نعسان 😴'];
+const NO3=['ثلاث أغلاط ورا بعض؟ هذا مو حظ هذي موهبة 🤡','يا رجال حتى العشوائي يجيب أحسن منك 💀','روح اشرب ماء وارجع 🚰 المخ ناشف','أنا ما أتنمر، الأرقام هي اللي تتنمر 📊😭','لو الغلط رياضة كان معك ميدالية ذهب 🥇'];
+const BACK=['أخيراً! حمد الله على السلامة 😭🙏','رجع من الموت 🧟 Redemption arc','شفت؟ كنت قادر من الأول 😤'];
+const MEME_OK=['🗿','🔥','🥶','😎','🐐'],MEME_NO=['💀','🤡','😭','🫠','📉'];
+let wr=0;
+let AC=null,muted=false;try{muted=localStorage.getItem('npc-mute')==='1'}catch(e){}
+const sndB=document.getElementById('snd');sndB.textContent=muted?'🔇':'🔊';
+sndB.addEventListener('click',()=>{muted=!muted;sndB.textContent=muted?'🔇':'🔊';try{localStorage.setItem('npc-mute',muted?'1':'0')}catch(e){};if(!muted)SFX.ding()});
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC};
+const tone=(f1,f2,dur,type='sine',vol=.4,t0=0)=>{const c=ac();if(!c||muted)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)};
+const noise=(dur,vol=.5,lp=400,t0=0)=>{const c=ac();if(!c||muted)return;const t=c.currentTime+t0,b=c.createBuffer(1,c.sampleRate*dur,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=b;f.type='lowpass';f.frequency.value=lp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f).connect(g).connect(c.destination);n.start(t)};
+const SFX={
+ tap:()=>tone(1200,600,.05,'triangle',.08),
+ ding:()=>{tone(988,0,.25,'sine',.35);tone(1319,0,.45,'sine',.3,.09)},
+ airhorn:()=>{for(let k=0;k<3;k++)[466,587,698].forEach(f=>tone(f,f*.97,.18,'sawtooth',.09,k*.22))},
+ boom:()=>{tone(120,35,.9,'sine',.9);noise(.35,.6,250)},
+ buzz:()=>{tone(95,90,.5,'square',.18);tone(100,95,.5,'sawtooth',.12)},
+ trombone:()=>{[[311,.35],[294,.35],[277,.35]].forEach(([f,d],k)=>tone(f,f*.99,d,'sawtooth',.16,k*.4));const c=ac();if(!c||muted)return;const t=c.currentTime+1.2,o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain(),fl=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=262;l.frequency.value=6;lg.gain.value=8;l.connect(lg).connect(o.frequency);fl.type='lowpass';fl.frequency.value=1200;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(fl).connect(g).connect(c.destination);o.start(t);l.start(t);o.stop(t+1.15);l.stop(t+1.15)},
+ fanfare:()=>[523,659,784,1047].forEach((f,k)=>tone(f,0,k===3?.6:.18,'square',.12,k*.15))
+};
+
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let st={aura:0,wrong:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('npc-st')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('npc-st',JSON.stringify(st))}catch(e){};document.getElementById('aura').textContent=st.aura};
+save();
+const SETS=[['all','الكل 🌀'],['par','التوازي والميل (٢٤–٢٧)'],['tri','المثلثات (٣٤–٤٠)'],['wrong','اللي غلطت فيها 😭']];
+let set='all',list=[],pos=0,right=0,combo=0;
+const sets=document.getElementById('sets');
+const drawSets=()=>{sets.innerHTML=SETS.map(([k,t])=>`<button data-s="${k}" aria-pressed="${k===set}">${t}${k==='wrong'?' ('+st.wrong.length+')':''}</button>`).join('')};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const start=s=>{set=s;list=shuffle(Q.filter(q=>s==='all'||q.s===s||(s==='wrong'&&st.wrong.includes(q.id))));pos=0;right=0;combo=0;drawSets();show()};
+const stage=document.getElementById('stage');
+const show=()=>{
+ document.getElementById('prog').style.width=(list.length?pos/list.length*100:0)+'%';
+ document.getElementById('cnt').textContent=list.length?`سؤال ${Math.min(pos+1,list.length)} من ${list.length}`:'';
+ document.getElementById('score').textContent=`صح: ${right}`;
+ if(!list.length){stage.innerHTML=`<div class="q done"><div class="big">ما عندك أغلاط؟ 🗿</div><p>Certified سيقما. جرّب قسم ثاني.</p></div>`;return}
+ if(pos>=list.length){const p=Math.round(right/list.length*100);setTimeout(p>=70?SFX.fanfare:SFX.trombone,100);
+  stage.innerHTML=`<div class="q done"><div class="big">${p>=90?'GOAT 🐐':p>=70?'Lowkey وحش 😏':p>=50?'Mid 😐':'💀💀💀'}</div><p>${right} من ${list.length} (${p}%)</p><p>${p>=90?'روح نام مرتاح، الاختبار يخاف منك':p>=70?'حلو بس لا تشوف نفسك، باقي أغلاط تنتظرك':p>=50?'Mid زي أكل المقصف. نمشيها بس لا تفتخر':'المعلم بيحط صورتك على باب الفصل كتحذير 💀 روح راجع أغلاطك'}</p><div class="nav2"><button class="go" id="again">جولة ثانية 🔁</button>${st.wrong.length?'<button class="alt" id="gow">راجع أغلاطك 😭</button>':''}</div></div>`;return}
+ const q=list[pos],ch=q.tf!==undefined?['صح ✅','خطأ ❌']:(q.c||[...A]);
+ stage.innerHTML=`<div class="q">${combo>1?`<span class="combo">🔥 x${combo}</span>`:''}${q.i?`<div class="zm"><img src="img/${q.i}.webp" alt="السؤال"></div><div class="zh">اضغط الصورة للتكبير 🔍</div>`:`<div class="txt">${q.q}</div>`}
+ <div class="opts">${ch.map((c,k)=>`<button data-k="${k}">${q.c&&q.i?A[k]+') '+c:c}</button>`).join('')}</div><div id="rx"></div></div>`;
+};
+stage.addEventListener('click',e=>{
+ const z=e.target.closest('.zm');if(z){z.classList.toggle('big');return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='again')return start(set==='wrong'?'all':set);
+ if(b.id==='gow')return start('wrong');
+ if(b.id==='nx'){SFX.tap();pos++;return show()}
+ if(b.dataset.k===undefined||stage.querySelector('.opts').dataset.done)return;
+ const q=list[pos],k=+b.dataset.k,ans=q.tf!==undefined?(q.tf?0:1):q.a,ok=k===ans;
+ stage.querySelector('.opts').dataset.done=1;
+ stage.querySelectorAll('.opts button').forEach((x,j)=>{if(j===ans)x.classList.add('ok');else if(j===k)x.classList.add('no')});
+ if(ok){right++;combo++;st.aura+=100+(combo>2?50:0);st.wrong=st.wrong.filter(x=>x!==q.id)}
+ else{combo=0;st.aura=Math.max(0,st.aura-50);if(!st.wrong.includes(q.id))st.wrong.push(q.id)}
+ save();drawSets();
+ const ex=document.createElement('p');ex.innerHTML='<b>💡 ليه؟</b> ';ex.append(q.e);
+ const rx=document.getElementById('rx');
+ const msg=ok?(wr>=2?pick(BACK):pick(YES)):(wr>=2?pick(NO3):pick(NO));
+ if(ok)(combo>2?SFX.airhorn:SFX.ding)();else(wr>=2?SFX.trombone:pick([SFX.boom,SFX.boom,SFX.buzz,SFX.trombone]))();
+ if(ok)wr=0;else wr++;
+ const card=stage.querySelector('.q');card.classList.remove('shake');void card.offsetWidth;if(!ok)card.classList.add('shake');
+ const mm=document.createElement('div');mm.className='meme';mm.textContent=pick(ok?MEME_OK:MEME_NO);card.appendChild(mm);setTimeout(()=>mm.remove(),1200);
+ rx.innerHTML=`<div class="react ${ok?'ok':'no'}"><div class="big">${msg}</div><small class="pts">${ok?'+'+(combo>2?150:100)+' aura ✨':'−50 aura · aura debt 💸'}</small></div><div class="nav2"><button class="go" id="nx">التالي ⬇️</button></div>`;
+ rx.firstChild.appendChild(ex);
+ document.getElementById('score').textContent=`صح: ${right}`;
+ rx.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+sets.addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.s)});
+start('all');
+
+const FC=[
+['المثلث الحاد الزوايا: جميع الزوايا ...','حادة'],['المثلث المنفرج: فيه زاوية واحدة ...','منفرجة'],['المثلث القائم: فيه زاوية واحدة ...','قائمة'],['المتطابق الأضلاع: جميع أضلاعه ...','متطابقة'],
+['تصنيف المثلث حسب الزوايا','حاد – قائم – منفرج'],['تصنيف المثلث حسب الأضلاع','مختلف الأضلاع – متطابق الضلعين – متطابق الأضلاع'],
+['تطابق ضلعين في مثلث ← الزاويتان المقابلتان لهما ...','متطابقتان'],['تطابقت زاويتان مع زاويتين ← الثالثة في الأول ... الثالثة في ...','تطابق … الثاني'],
+['الزاوية الخارجية = ... قياسي الداخليتين ...','مجموع … البعيدتين'],['الزاويتان الحادتان في المثلث القائم','متتامتان (مجموعهم 90)'],['تحويلات التطابق','الانعكاس – الإزاحة – الدوران'],
+['ضلعان والزاوية المحصورة','المثلثان متطابقان · SAS'],['ثلاثة أضلاع','متطابقان · SSS'],['زاويتان والضلع المحصور','المثلثان متطابقان · ASA'],['زاويتان وضلع غير محصور','متطابقان · AAS'],
+['خارجية 100° وداخلية بعيدة 60° ← الأخرى؟','40°'],['قانون الميل','m = (y₂ − y₁) ÷ (x₂ − x₁)'],['ميل الأفقي / الرأسي','صفر / غير معرّف'],['المتوازيان والمتعامدان','نفس الميل / حاصل ضربهما −1'],
+['صيغة الميل والمقطع','y = mx + b'],['صيغة النقطة والميل','y − y₁ = m(x − x₁)'],['قياس زاوية المثلث متطابق الأضلاع','60°'],['حالات ما تثبت التطابق','SSA و AAA']
+];
+document.getElementById('fcg').innerHTML=FC.map(([k,v])=>`<button class="fc"><span class="k">${k}</span><span class="v" hidden>${v}</span><span class="hint">اضغط 👆</span></button>`).join('');
+document.getElementById('fcg').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;const v=b.querySelector('.v');v.hidden=!v.hidden;b.classList.toggle('open',!v.hidden);b.querySelector('.hint').textContent=v.hidden?'اضغط 👆':'حفظتها؟ 🗿'});
+
+const L=s=>`<span class="ltr">${s}</span>`;
+const PF=[
+{t:'برهان تسلسلي — صفحة ٣٢',g:`المعطيات: ${L('jk ∥ mn')} و L منتصف ${L('km')} · المطلوب: ${L('△LkJ ≅ △Lmn')}`,s:[[L('∠k ≅ ∠m'),'متبادلتان داخلياً'],[L('kL ≅ mL'),'تعريف نقطة المنتصف'],[L('∠kLJ ≅ ∠mLn'),'متقابلتان بالرأس'],[L('△LkJ ≅ △Lmn'),'حالة ASA']]},
+{t:'برهان ذو عمودين — صفحة ٣٢',g:`المعطيات: ${L('CG = CA')} و ${L('EC')} تنصف ${L('GA')} · المطلوب: ${L('△GEC ≅ △AEC')}`,s:[[`${L('CG ≅ CA')} ، ${L('EC')} تنصف ${L('GA')}`,'معطى'],[L('GE ≅ AE'),'تعريف منصف القطعة'],[L('EC ≅ EC'),'خاصية الانعكاس'],[L('△GEC ≅ △AEC'),'حالة SSS']]},
+{t:'برهان ذو عمودين — صفحة ٣١ (للمراجعة)',g:`المطلوب: ${L('△PQS ≅ △RQS')}`,s:[]},
+{t:'برهان تسلسلي — صفحة ٣٥',g:`المعطيات: ${L('PQ')} تنصف ${L('∠RPS')} ، ${L('∠R ≅ ∠S')} · المطلوب: ${L('△SQP ≅ △RQP')}`,s:[[`${L('PQ')} تنصف ${L('∠RPS')}`,'معطى'],[L('∠RPQ ≅ ∠SPQ'),'تعريف منصف الزاوية'],[L('∠R ≅ ∠S'),'معطى'],[L('PQ ≅ PQ'),'خاصية الانعكاس'],[L('△SQP ≅ △RQP'),'حالة AAS']]}
+].filter(p=>p.s.length);
+const pfs=document.getElementById('pfs');
+pfs.innerHTML=PF.map((p,n)=>`<div class="pf"><h3>${p.t}</h3><div class="giv">${p.g}</div>${p.s.map(r=>`<div class="st hide"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}<div class="nav2"><button class="go" data-p="${n}">اكشف الخطوة الجاية 👀</button><button class="alt" data-r="${n}">من جديد 🔁</button></div></div>`).join('');
+pfs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.pf');
+ if(b.dataset.r!==undefined){c.querySelectorAll('.st').forEach(x=>x.classList.add('hide'));c.querySelector('.go').textContent='اكشف الخطوة الجاية 👀';return}
+ const h=c.querySelector('.st.hide');if(h)h.classList.remove('hide');if(!c.querySelector('.st.hide'))b.textContent='خلصت 🗿 Slay';});
+
+const HK=[
+['متناظرتان = شكل F 👯','نفس المكان بالتقاطعين، توأم سيامي. متطابقتين دايماً.'],
+['متبادلتان = شكل Z ⚡','على جهتين مختلفتين من القاطع، زعلانين من بعض بس نفس القياس. داخلياً = بين الخطين، خارجياً = برا.'],
+['متحالفتان = شكل C 🤝','حلفاء مو توأم: بنفس الجهة وداخل الخطين، ومجموعهم 180. اللي يقول متطابقتين = NPC.'],
+['الميل = طلعة على مشية 🚶‍♂️','(y₂ − y₁) ÷ (x₂ − x₁). الصادات فوق دايماً، لا تقلبها يا delulu.'],
+['أفقي = flat era 😴','الميل صفر، zero energy. معادلته y = رقم.'],
+['رأسي = ما عنده هوية 🤷','الميل غير معرّف، لأن القسمة على صفر ممنوعة. معادلته x = رقم.'],
+['متوازيان = twinning 👯‍♀️','نفس الميل بالضبط.'],
+['متعامدان = flip & flop 🔄','اقلب الكسر واعكس الإشارة. 2/3 تصير −3/2، والضرب يعطي −1.'],
+['y = mx + b 💅','m = الميل (الـ mood)، b = وين يقطع محور y (البداية).'],
+['المثلث = 180 دايماً 🔺','زي عدد الساعات اللي بتذاكرها قبل الاختبار 😭'],
+['الخارجية = برا بس تحسب البعيدين 🏃','الزاوية الخارجية = مجموع الداخليتين البعيدتين، وجارتها اللاصقة فيها ما تدخل الحسبة.'],
+['القائم: الحادتان متتامتان 🫶','90 + (س + ص) = 180، فـ س + ص = 90.'],
+['SAS / ASA: الحرف اللي بالنص هو المحصور 🥪','SAS = الزاوية ساندويتش بين الضلعين. ASA = الضلع ساندويتش بين الزاويتين.'],
+['AAS = الضلع بالطرف 📍','زاويتان والضلع مو بينهم. شغّالة ✅'],
+['SSA و AAA = red flags 🚩','SSA لا تكتبها ولا بالعكس 😳، وAAA نفس الشكل بس ممكن حجم مختلف (zoom in/zoom out).'],
+['متطابق الأضلاع = 60 لكل زاوية 🍕','180 ÷ 3. ومتطابق الضلعين اللي زاويته 60 يصير متطابق الأضلاع بعد.']
+];
+document.getElementById('hkg').innerHTML=HK.map(([t,p])=>`<div class="hk"><b>${t}</b><p>${p}</p></div>`).join('');
+
+const views=['quiz','cards','proofs','hacks'];
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ views.forEach(v=>document.getElementById(v).hidden=v!==b.dataset.v);
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+}
+</script>
+</body>
+</html>
